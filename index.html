@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEGUEIX · Demo Interactiva — Fundació Salut Empordà (Grup 415)</title>
+  <style>
+    :root {
+      --bg: #F6F8F8;
+      --surface: #FFFFFF;
+      --dark: #123538;
+      --dark-deep: #0D2629;
+      --teal: #187A72;
+      --teal-hover: #12615A;
+      --mint-bg: #DCEEEB;
+      --mint-soft: #ECF7F5;
+      --mint-bright: #2DD4BF;
+      --title: #102A2E;
+      --body: #4A5D61;
+      --muted: #738589;
+      --border: #D8E1E2;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --amber: #9A4E0C;
+      --amber-bg: #F8E8D0;
+      --amber-bdr: #E5A952;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+      --blue: #0369A1;
+      --blue-bg: #E0F2FE;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(16, 42, 46, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--title);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+
+    /* Top Demo Warning & Control Bar */
+    .topbar {
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 24px;
+      border-bottom: 3px solid var(--mint-bright);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+    .topbar-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--teal);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--mint-bright);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: #A7D7D2;
+    }
+    .demo-badge {
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.45);
+      color: #B9F5EC;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: var(--teal-hover); }
+    .btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.22); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.18); }
+    .btn-outline { background: #fff; color: var(--title); border-color: var(--border); }
+    .btn-outline:hover { background: var(--mint-soft); border-color: var(--teal); }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #7C3F08; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-green:hover { background: #166534; }
+    .btn-sm { font-size: 12px; padding: 6px 11px; border-radius: 7px; }
+
+    /* Role Navigation Tabs */
+    .nav-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-tabs {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 10px 24px 0;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      font-family: inherit;
+      border: none;
+      background: transparent;
+      padding: 11px 16px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--body);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--teal); }
+    .tab-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+    .tab-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber);
+    }
+    .tab-pill.ok {
+      background: var(--green-bg);
+      color: var(--green);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1260px;
+      margin: 22px auto 0;
+      padding: 0 24px;
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .card-dark {
+      background: var(--dark);
+      color: #fff;
+      border: none;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .grid-2-eq {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .grid-3, .grid-2, .grid-2-eq { grid-template-columns: 1fr; }
+      .container, .nav-tabs, .topbar { padding-left: 14px; padding-right: 14px; }
+    }
+
+    /* KPI Strip */
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-left: 4px solid var(--teal);
+    }
+    .kpi-card.amber { border-left-color: var(--amber-bdr); background: #FFFDF9; }
+    .kpi-card.green { border-left-color: var(--green); }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi-val { font-size: 28px; font-weight: 800; color: var(--title); line-height: 1.15; }
+    .kpi-sub { font-size: 12.5px; color: var(--body); }
+
+    /* Case selector bar */
+    .case-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0;
+      padding: 14px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .case-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip {
+      font-family: inherit;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--body);
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-green { background: var(--green-bg); color: var(--green); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); }
+    .badge-red { background: var(--red-bg); color: var(--red); }
+    .badge-mint { background: var(--mint-bg); color: var(--teal); }
+    .badge-slate { background: #EDF2F4; color: var(--body); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--mint-soft);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border-bottom: 2px solid var(--mint-bg);
+    }
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #EEF2F3;
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      color: var(--teal);
+      background: var(--mint-soft);
+      padding: 3px 7px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    /* Alert & Blockchain Boxes */
+    .alert-box {
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-bdr);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .alert-box.clear {
+      background: var(--mint-soft);
+      border-color: #99D5CE;
+    }
+    .rule-list {
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin: 12px 0;
+      border: 1px solid rgba(154, 78, 12, 0.22);
+      font-size: 13px;
+    }
+    .rule-list li { margin-left: 18px; margin-bottom: 5px; }
+    .log-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 9px;
+      font-size: 12.5px;
+    }
+    .log-item.new-block {
+      border-color: var(--green);
+      background: #F4FBF6;
+    }
+
+    /* Redacted RBAC panel */
+    .redacted-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #F1F5F6;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .redact-bar {
+      background: #CBD5E1;
+      color: #475569;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      letter-spacing: 0.4px;
+    }
+    .zkp-box {
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-top: 16px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      transition: all 0.25s ease;
+    }
+    .zkp-box.verified {
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+    .zkp-box.pending {
+      border-color: var(--amber-bdr);
+      background: var(--amber-bg);
+    }
+    .zkp-payload {
+      margin-top: 10px;
+      background: #0F262A;
+      color: #B9F5EC;
+      font-family: Consolas, monospace;
+      font-size: 11.5px;
+      padding: 12px;
+      border-radius: 9px;
+      overflow-x: auto;
+      display: none;
+    }
+    .zkp-payload.open { display: block; }
+
+    /* Mobile App Frame */
+    .mobile-stage {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .mobile-stage { grid-template-columns: 1fr; }
+    }
+    .phone-frame {
+      background: #142226;
+      border-radius: 38px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(16, 42, 46, 0.22);
+      border: 3px solid #355258;
+      max-width: 400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .phone-screen {
+      background: var(--bg);
+      border-radius: 26px;
+      overflow: hidden;
+      min-height: 610px;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-header {
+      background: var(--teal);
+      color: #fff;
+      padding: 18px 18px 14px;
+    }
+    .phone-notch {
+      width: 96px;
+      height: 12px;
+      background: #0F1F23;
+      border-radius: 99px;
+      margin: 0 auto 12px;
+    }
+    .phone-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .phone-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+    .phone-tab {
+      font-family: inherit;
+      border: none;
+      background: #fff;
+      padding: 11px 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .phone-tab.active {
+      color: var(--teal);
+      background: var(--mint-soft);
+      border-top: 2px solid var(--teal);
+    }
+    .phone-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .form-group { margin-bottom: 10px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--title);
+      margin-bottom: 4px;
+    }
+    .form-control {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .chat-bubble {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      max-width: 88%;
+    }
+    .chat-in { background: #fff; border: 1px solid var(--border); align-self: flex-start; }
+    .chat-out { background: var(--mint-bg); color: var(--dark); align-self: flex-end; }
+
+    /* ROI Simulator Sliders */
+    .slider-block { margin-bottom: 18px; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--teal);
+      cursor: pointer;
+    }
+    .toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 10px 0 16px;
+    }
+    .toggle-btn {
+      font-family: inherit;
+      padding: 9px 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--body);
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--dark);
+      color: #fff;
+      border-color: var(--dark);
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 11px;
+      border-left: 4px solid var(--mint-bright);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 99;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 380px;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .muted-note { font-size: 12px; color: var(--muted); }
+    h2 { font-size: 18px; font-weight: 700; color: var(--title); }
+    h3 { font-size: 15px; font-weight: 700; color: var(--title); }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo">S</div>
+        <div>
+          <div class="brand-title">SEGUEIX · Fundació Salut Empordà</div>
+          <div class="brand-sub">Prototip de coordinació d'embarassos de risc · Grup 415 (UAB)</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="demo-badge">● ENTORN DEMO · Dades 100 % sintètiques (cap historial real)</span>
+        <button class="btn btn-ghost btn-sm" onclick="resetDemo()">↻ Reiniciar demo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ROLE TABS -->
+  <nav class="nav-wrap">
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tab-btn-gine" onclick="switchTab('gine')">
+        1. Ginecologia (Hosp. Figueres)
+        <span class="tab-pill" id="pill-alert-count">1 avís</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-social" onclick="switchTab('social')">
+        2. Treball Social (RBAC + ZKP)
+        <span class="tab-pill" id="pill-zkp-state">Pendent</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-gestant" onclick="switchTab('gestant')">
+        3. App Gestant (iOS / Android)
+      </button>
+      <button class="tab-btn" id="tab-btn-roi" onclick="switchTab('roi')">
+        4. Simulador ROI FSE (CFO)
+      </button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- =======================================================================
+         TAB 1: GINECOLOGIA (HOSPITAL DE FIGUERES)
+         ======================================================================= -->
+    <section class="view-panel active" id="view-gine">
+      <div class="grid-3">
+        <div class="card kpi-card">
+          <span class="kpi-label">Casos actius FSE</span>
+          <span class="kpi-val">24</span>
+          <span class="kpi-sub">Hospital de Figueres · ABS l'Escala · Social</span>
+        </div>
+        <div class="card kpi-card green">
+          <span class="kpi-label">Actuacions pendents (DEMO-024)</span>
+          <span class="kpi-val" id="kpi-pending">2</span>
+          <span class="kpi-sub" id="kpi-sync-sub">Actualitzat en temps real (&lt; 1 s)</span>
+        </div>
+        <div class="card kpi-card amber">
+          <span class="kpi-label">Avisos preventius locals</span>
+          <span class="kpi-val" id="kpi-alerts">1</span>
+          <span class="kpi-sub">Regles explicables · Regla 11 MDR (no autònom)</span>
+        </div>
+      </div>
+
+      <div class="case-bar">
+        <div class="case-chips">
+          <button class="chip active" onclick="selectCase('DEMO-024', this)">DEMO-024 · Marta (Setm. 24 · Risc combinat)</button>
+          <button class="chip" onclick="selectCase('DEMO-031', this)">DEMO-031 · Laia (Setm. 31 · ABS l'Escala)</button>
+          <button class="chip" onclick="selectCase('DEMO-042', this)">DEMO-042 · Nora (Setm. 19 · Cribratge social)</button>
+        </div>
+        <div>
+          <span class="badge badge-mint">Principi Once-Only actiu</span>
+          <span class="badge badge-slate">Rol: Dra. Elena Puig (ARO)</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- LEFT: 5 Mandatory Fields Plan -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <h2 id="case-title">DEMO-024 / Pla d'actuacions compartit</h2>
+              <p class="muted-note" id="case-meta">Fitxa evolutiva única · 5 camps obligatoris (Proposta Nº 7) · Dades sintètiques</p>
+            </div>
+            <button class="btn btn-primary" id="btn-validate-obs" onclick="validateObstetric()">
+              ✓ Validar revisió obstètrica i segellar
+            </button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Actuació</th>
+                  <th>1. Responsable</th>
+                  <th>2. Data prevista</th>
+                  <th>3. Estat</th>
+                  <th>4. Realització</th>
+                  <th>5. Evidència</th>
+                </tr>
+              </thead>
+              <tbody id="plan-tbody"></tbody>
+            </table>
+          </div>
+
+          <div style="margin-top:14px; padding:10px 14px; background:var(--mint-soft); border-radius:10px; font-size:12.5px; color:var(--dark); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span><strong>Integració futura:</strong> APIs dissenyades sota estàndard <strong>HL7 FHIR R4</strong> (ECAP / HC3).</span>
+            <span class="badge badge-green">Xifratge AES-256 + TLS 1.3</span>
+          </div>
+        </div>
+
+        <!-- RIGHT: Local Alert Engine + Blockchain Ledger -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="alert-box" id="alert-panel">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <h3>Registre Blockchain Autoritzada</h3>
+              <span class="badge badge-green">0 dades personals</span>
+            </div>
+            <p class="muted-note" style="margin-top:3px;">Només empremtes SHA-256 i segells de temps (compatible Art. 17 RGPD).</p>
+            <div id="blockchain-log"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 2: TREBALL SOCIAL SANITARI (RBAC + ZKP)
+         ======================================================================= -->
+    <section class="view-panel" id="view-social">
+      <div class="case-bar" style="margin-top:0;">
+        <div>
+          <h2 style="font-size:17px;">Sessió: Anna Serra · Unitat de Treball Social Sanitari</h2>
+          <p class="muted-note">Cas DEMO-024 — Coordinació psicosocial sense vulnerar el secret mèdic (Llei 21/2000 de Catalunya i Art. 9 RGPD)</p>
+        </div>
+        <span class="badge badge-blue">Control d'accés RBAC actiu</span>
+      </div>
+
+      <div class="grid-2-eq">
+        <!-- LEFT: Editable Social Module -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>1. Mòdul Psicosocial · Accés Complet</h3>
+            <span class="badge badge-blue">Editable per Treball Social</span>
+          </div>
+
+          <div class="log-item" style="background:#fff; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>Entrevista social i valoració d'entorn</strong>
+              <span class="badge" id="social-entrevista-badge">Pendent</span>
+            </div>
+            <p class="muted-note" style="margin:6px 0 10px;">
+              Avaluació de càrregues familiars i barreres de desplaçament fins a l'Hospital de Figueres.
+            </p>
+            <button class="btn btn-primary btn-sm" id="btn-social-entrevista" onclick="completeSocialInterview()">
+              ✓ Marcar entrevista completada i segellar
+            </button>
+          </div>
+
+          <div class="log-item" style="background:#fff; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>Consulta telemàtica Once-Only (Simulada)</strong>
+              <span class="badge badge-mint" id="once-only-badge">Padró verificat</span>
+            </div>
+            <p class="muted-note" style="margin:6px 0 10px;">
+              Evita demanar fotocòpies en paper que ja consten al Consell Comarcal o Serveis Socials.
+            </p>
+            <button class="btn btn-outline btn-sm" onclick="simulateOnceOnly()">
+              ↻ Simular verificació telemàtica Once-Only
+            </button>
+          </div>
+
+          <div class="log-item" style="background:#fff; padding:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong>Activació de val de transport comarcal</strong>
+              <span class="badge" id="transport-badge">Esperant revisió mèdica</span>
+            </div>
+            <p class="muted-note" style="margin:6px 0 10px;">
+              Requereix confirmar prèviament (via ZKP) que la visita d'Alt Risc Obstètric s'ha validat.
+            </p>
+            <button class="btn btn-green btn-sm" id="btn-transport" onclick="activateTransport()">
+              Activar ajut de transport
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: RBAC Hidden Clinical Details + ZKP Proof -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3>2. Mòdul Clínic · Privadesa RBAC + ZKP</h3>
+            <span class="badge badge-red">Restringit a Facultatius</span>
+          </div>
+
+          <div class="redacted-row">
+            <strong>Diagnòstic obstètric detallat</strong>
+            <span class="redact-bar">███████████████████ [Ocult per rol]</span>
+          </div>
+          <div class="redacted-row">
+            <strong>Analítica i biometria fetal</strong>
+            <span class="redact-bar">███████████████ [Ocult per rol]</span>
+          </div>
+          <div class="redacted-row">
+            <strong>Notes d'anamnesi ginecològica</strong>
+            <span class="redact-bar">█████████████████ [Ocult per rol]</span>
+          </div>
+
+          <div class="zkp-box pending" id="zkp-card">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 3: APP MÒBIL PER A LA GESTANT
+         ======================================================================= -->
+    <section class="view-panel" id="view-gestant">
+      <div class="mobile-stage">
+        <!-- Interactive Smartphone -->
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-header">
+              <div class="phone-notch"></div>
+              <div style="font-size:11px; opacity:0.85; font-weight:600;">SEGUEIX · APP GESTANT (WCAG 2.1 AA)</div>
+              <div style="font-size:20px; font-weight:800; margin-top:2px;">Hola, Marta</div>
+              <div style="font-size:12px; background:rgba(255,255,255,0.2); display:inline-block; padding:2px 9px; border-radius:99px; margin-top:6px;">
+                Setmana 24 · Cas DEMO-024
+              </div>
+            </div>
+
+            <!-- Mobile Subscreen 1: Seguiment -->
+            <div class="phone-body" id="mob-screen-pla">
+              <div class="phone-card" style="background:var(--mint-soft); border-color:#A5DBD4;">
+                <div style="font-size:11px; font-weight:700; color:var(--teal);">PROPERA CITA COORDINADA</div>
+                <div style="font-size:16px; font-weight:800; margin:3px 0;">Control amb Llevadora</div>
+                <div style="font-size:12.5px; color:var(--body);">17/12/2026 · 10:30 h · ABS l'Escala</div>
+              </div>
+
+              <div class="phone-card">
+                <div style="font-size:11px; font-weight:700; color:var(--muted);">ESTAT DEL TEU PLA</div>
+                <div id="mob-plan-status" style="margin-top:6px; font-size:12.5px;"></div>
+              </div>
+
+              <div class="phone-card" style="background:var(--green-bg); border-color:#86EFAC;">
+                <strong style="color:var(--green); font-size:12.5px;">✓ Principi Once-Only actiu</strong>
+                <p style="font-size:12px; color:var(--dark); margin-top:3px;">
+                  No cal que portis papers entre l'Escala i l'Hospital de Figueres.
+                </p>
+              </div>
+            </div>
+
+            <!-- Mobile Subscreen 2: Comunicar incidència -->
+            <div class="phone-body" id="mob-screen-inc" style="display:none;">
+              <div class="phone-card">
+                <div class="form-group">
+                  <label for="inc-type">Tipus d'incidència o constant</label>
+                  <select class="form-control" id="inc-type">
+                    <option value="Tensió arterial alta (142/92 mmHg) + dificultat transport">Tensió arterial alta + dificultat transport</option>
+                    <option value="Dubte sobre pauta de glucèmia basal">Dubte sobre pauta de glucèmia</option>
+                    <option value="Necessitat de suport social / reprogramar visita">Suport social / reprogramar cita</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="inc-ta">Tensió arterial mesurada (opcional)</label>
+                  <input type="text" class="form-control" id="inc-ta" value="142 / 92 mmHg" />
+                </div>
+                <div class="form-group">
+                  <label for="inc-note">Comentari per a l'equip</label>
+                  <textarea class="form-control" id="inc-note" rows="3">Tinc un lleuger mal de cap i dificultat per anar en bus fins a Figueres.</textarea>
+                </div>
+                <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="sendIncidentFromPhone()">
+                  Enviar a l'equip FSE
+                </button>
+              </div>
+              <div id="mob-inc-feedback" style="font-size:12px; text-align:center; color:var(--green); font-weight:700;"></div>
+            </div>
+
+            <!-- Mobile Subscreen 3: Missatges segurs -->
+            <div class="phone-body" id="mob-screen-msg" style="display:none;">
+              <div id="chat-thread" style="display:flex; flex-direction:column; gap:8px; flex:1; overflow-y:auto; max-height:390px;"></div>
+              <div style="display:flex; gap:6px; margin-top:auto;">
+                <input type="text" class="form-control" id="chat-input" placeholder="Escriu un missatge segur..." />
+                <button class="btn btn-primary btn-sm" onclick="sendChatMessage()">Enviar</button>
+              </div>
+            </div>
+
+            <div class="phone-tabs">
+              <button class="phone-tab active" id="ptab-pla" onclick="switchMobileScreen('pla')">Seguiment</button>
+              <button class="phone-tab" id="ptab-inc" onclick="switchMobileScreen('inc')">Incidència</button>
+              <button class="phone-tab" id="ptab-msg" onclick="switchMobileScreen('msg')">Missatges</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Explanation & Live Trigger Helper for Presenter -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="card">
+            <h2>Com es connecta l'App amb els professionals?</h2>
+            <p style="font-size:13.5px; color:var(--body); margin-top:8px;">
+              A diferència d'una app aïllada, cada registre de la gestant viatja xifrat (<strong>TLS 1.3</strong>) cap al servidor local de la FSE i alimenta en temps real el panell assistencial.
+            </p>
+            <div style="margin-top:14px; padding:14px; background:var(--amber-bg); border-radius:11px; border:1px solid var(--amber-bdr);">
+              <strong style="color:var(--amber); font-size:13.5px;">Prova en directe per a la presentació (1 clic):</strong>
+              <p style="font-size:12.5px; color:var(--title); margin:6px 0 10px;">
+                Simula que la Marta registra una tensió de <strong>142/92 mmHg</strong> i una barrera de transport. El motor local d'alertes crearà un nou avís explicable a la pestanya <strong>1. Ginecologia</strong>.
+              </p>
+              <button class="btn btn-amber" onclick="quickTriggerMobileAlert()">
+                ⚡ Simular registre mòbil i disparar alerta local
+              </button>
+            </div>
+          </div>
+
+          <div class="card card-dark">
+            <h3 style="color:var(--mint-bright);">Garantia ètica i normativa (Regla 11 MDR)</h3>
+            <p style="font-size:13px; color:#D2E8EA; margin-top:8px;">
+              L'aplicació mai no mostra un diagnòstic automàtic ni genera falsa seguretat mèdica a la gestant: informa que el missatge ha estat rebut i activa una alerta de suport perquè el facultatiu humà revisi i decideixi.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         TAB 4: SIMULADOR INTERACTIU DE ROI FSE (PER AL TORN DE PREGUNTES DEL CFO)
+         ======================================================================= -->
+    <section class="view-panel" id="view-roi">
+      <div class="grid-2">
+        <!-- LEFT: Interactive Sliders -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+            <div>
+              <h2>Simulador de Retorn de la Inversió (FSE)</h2>
+              <p class="muted-note">Modifica les hipòtesis en directe per respondre preguntes de viabilitat financera</p>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="applyRoiPreset('base')">Escenari Base (74 k€)</button>
+              <button class="btn btn-outline btn-sm" onclick="applyRoiPreset('prudent')">Prudent (62 k€)</button>
+            </div>
+          </div>
+
+          <label style="font-size:12.5px; font-weight:700; color:var(--title);">Base d'inversió inicial (Any 0 · Prototip)</label>
+          <div class="toggle-group">
+            <button class="toggle-btn active" id="vat-on" onclick="setVatMode(true)">Amb IVA sanitari exempt (150.313,36 €)</button>
+            <button class="toggle-btn" id="vat-off" onclick="setVatMode(false)">Base sense IVA (124.225,92 €)</button>
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-head">
+              <span>Casos d'alt risc anuals (3 h estalviades/cas × 40 €/h)</span>
+              <span style="color:var(--teal);" id="lbl-cases">200 casos (24.000 €/any)</span>
+            </div>
+            <input type="range" id="rng-cases" min="100" max="300" step="10" value="200" oninput="updateRoi()" />
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-head">
+              <span>Estalvi en proves duplicades i ingressos evitables</span>
+              <span style="color:var(--teal);" id="lbl-dup">48.000 €/any</span>
+            </div>
+            <input type="range" id="rng-dup" min="20000" max="70000" step="2000" value="48000" oninput="updateRoi()" />
+          </div>
+
+          <div class="slider-block">
+            <div class="slider-head">
+              <span>Estalvi en paper i gestió física (&gt; 80 % reducció)</span>
+              <span style="color:var(--teal);" id="lbl-paper">2.000 €/any</span>
+            </div>
+            <input type="range" id="rng-paper" min="0" max="5000" step="500" value="2000" oninput="updateRoi()" />
+          </div>
+
+          <div class="slider-block" style="margin-bottom:6px;">
+            <div class="slider-head">
+              <span>Cost anual de manteniment en producció</span>
+              <span style="color:var(--amber);" id="lbl-maint">12.000 €/any</span>
+            </div>
+            <input type="range" id="rng-maint" min="6000" max="24000" step="1000" value="12000" oninput="updateRoi()" />
+          </div>
+        </div>
+
+        <!-- RIGHT: Live Outputs + SVG Chart -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div class="grid-3" style="grid-template-columns: repeat(3, 1fr);">
+            <div class="card kpi-card">
+              <span class="kpi-label">Flux net anual</span>
+              <span class="kpi-val" style="font-size:22px;" id="out-net">62.000 €</span>
+              <span class="kpi-sub" id="out-gross">Brut: 74.000 €</span>
+            </div>
+            <div class="card kpi-card green">
+              <span class="kpi-label">Període de retorn</span>
+              <span class="kpi-val" style="font-size:22px;" id="out-payback">2,42 anys</span>
+              <span class="kpi-sub">Punt d'equilibri</span>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">ROI a 3 anys</span>
+              <span class="kpi-val" style="font-size:22px;" id="out-roi">19,15 %</span>
+              <span class="kpi-sub" id="out-cum3">Flux Any 3: +35.687 €</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <h3>Corba de flux acumulat (Any 0 → Any 3)</h3>
+              <span class="badge badge-mint" id="out-verdict">Retorn positiu abans de 3 anys</span>
+            </div>
+            <svg id="roi-svg" viewBox="0 0 560 250" style="width:100%; height:auto; display:block;"></svg>
+            <p class="muted-note" style="margin-top:6px;">
+              Nota fiscal: l'assistència sanitària està exempta d'IVA (art. 20.U.2n Llei 37/1992), per la qual cosa l'IVA del 21 % és un cost real per a la FSE.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const INITIAL_STATE = {
+      selectedCase: "DEMO-024",
+      obsValidated: false,
+      socialInterviewDone: false,
+      transportActive: false,
+      onceOnlyChecks: 1,
+      mobileAlertSent: false,
+      alertDismissed: false,
+      alertResolved: false,
+      zkpPayloadOpen: false,
+      vatIncluded: true,
+      actionsByCase: {
+        "DEMO-024": [
+          { id: "obs", name: "Revisió obstètrica ARO i Doppler", resp: "Ginecologia (Figueres)", prev: "10/12/26", status: "Programada", real: "—", evid: "Pendent de validació", kind: "obs" },
+          { id: "llev", name: "Control glucèmic i seguiment proximitat", resp: "Llevadora (ABS l'Escala)", prev: "17/12/26", status: "En curs", real: "—", evid: "Cita confirmada a l'App", kind: "llev" },
+          { id: "soc", name: "Entrevista social i suport transport", resp: "Treball Social Sanitari", prev: "19/12/26", status: "Pendent", real: "—", evid: "Pendent", kind: "soc" }
+        ],
+        "DEMO-031": [
+          { id: "obs31", name: "Ecografia 3r trimestre", resp: "Ginecologia (Figueres)", prev: "12/12/26", status: "Completada", real: "12/12/26", evid: "Hash #3a19...f04", kind: "done" },
+          { id: "llev31", name: "Control pressió arterial", resp: "Llevadora (ABS l'Escala)", prev: "18/12/26", status: "Completada", real: "18/12/26", evid: "Hash #7d02...b11", kind: "done" },
+          { id: "soc31", name: "Seguiment conciliació familiar", resp: "Treball Social Sanitari", prev: "21/12/26", status: "Programada", real: "—", evid: "Once-Only padró OK", kind: "done" }
+        ],
+        "DEMO-042": [
+          { id: "obs42", name: "Analítica 2n trimestre", resp: "Ginecologia (Figueres)", prev: "14/12/26", status: "Completada", real: "14/12/26", evid: "Hash #9c88...e22", kind: "done" },
+          { id: "soc42", name: "Valoració vulnerabilitat habitatge", resp: "Treball Social Sanitari", prev: "16/12/26", status: "En curs", real: "—", evid: "Assignada a Anna Serra", kind: "done" }
+        ]
+      },
+      blockchainLogs: [
+        { ts: "10/12 09:15", msg: "Alta cas sintètic DEMO-024 (Ginecologia ARO)", hash: "Bloc #14.880 · #a91f...3c08", isNew: false },
+        { ts: "10/12 11:40", msg: "Intercanvi simulat Once-Only (Padró verificat)", hash: "Bloc #14.884 · #4e22...91b4", isNew: false }
+      ],
+      chatMessages: [
+        { from: "equip", sender: "Laura Pons · Llevadora (ABS l'Escala)", text: "Bon dia Marta! Recorda que tens visita de control el dia 17 a les 10:30 h. No cal portar informes en paper." },
+        { from: "equip", sender: "Anna Serra · Treball Social FSE", text: "Hola Marta, així que confirmem la revisió mèdica t'activarem el val de transport directe." }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(INITIAL_STATE));
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function genHash() {
+      const chars = "0123456789abcdef";
+      let a = "", b = "";
+      for (let i = 0; i < 4; i++) {
+        a += chars[Math.floor(Math.random() * 16)];
+        b += chars[Math.floor(Math.random() * 16)];
+      }
+      return `#${a}...${b}`;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-btn-" + tab).classList.add("active");
+      document.getElementById("view-" + tab).classList.add("active");
+      if (tab === "roi") updateRoi();
+    }
+
+    function selectCase(caseId, btn) {
+      state.selectedCase = caseId;
+      document.querySelectorAll(".case-chips .chip").forEach(c => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderAll();
+    }
+
+    function statusBadge(st) {
+      if (st === "Completada" || st === "Validada") return `<span class="badge badge-green">${st}</span>`;
+      if (st === "En curs" || st === "Programada") return `<span class="badge badge-blue">${st}</span>`;
+      if (st === "Prioritari") return `<span class="badge badge-amber">${st}</span>`;
+      return `<span class="badge badge-slate">${st}</span>`;
+    }
+
+    function validateObstetric() {
+      if (state.obsValidated) {
+        showToast("La revisió obstètrica de DEMO-024 ja està segellada a Blockchain.");
+        return;
+      }
+      state.obsValidated = true;
+      const hash = genHash();
+      const row = state.actionsByCase["DEMO-024"].find(r => r.id === "obs");
+      row.status = "Completada";
+      row.real = "13/12/26";
+      row.evid = `Verificada · ${hash}`;
+      state.blockchainLogs.unshift({
+        ts: "Ara mateix",
+        msg: "Revisió obstètrica DEMO-024 validada + Prova ZKP emesa",
+        hash: `Bloc #14.892 · ${hash} (0 dades personals)`,
+        isNew: true
+      });
+      showToast("✓ Revisió validada! Segellat a Blockchain i prova ZKP disponible per a Treball Social.");
+      renderAll();
+    }
+
+    function completeSocialInterview() {
+      if (state.socialInterviewDone) {
+        showToast("L'entrevista social ja figura completada.");
+        return;
+      }
+      state.socialInterviewDone = true;
+      const hash = genHash();
+      const row = state.actionsByCase["DEMO-024"].find(r => r.id === "soc");
+      row.status = "Completada";
+      row.real = "13/12/26";
+      row.evid = `Certificat social · ${hash}`;
+      state.blockchainLogs.unshift({
+        ts: "Ara mateix",
+        msg: "Actuació social DEMO-024 completada (Anna Serra)",
+        hash: `Bloc #14.893 · ${hash}`,
+        isNew: true
+      });
+      showToast("✓ Entrevista social registrada al pla compartit!");
+      renderAll();
+    }
+
+    function simulateOnceOnly() {
+      state.onceOnlyChecks += 1;
+      const b = document.getElementById("once-only-badge");
+      b.textContent = `Padró i ajut verificats (${state.onceOnlyChecks}×)`;
+      state.blockchainLogs.unshift({
+        ts: "Ara mateix",
+        msg: "Consulta simulada Once-Only (Consell Comarcal)",
+        hash: `Bloc #14.894 · ${genHash()} · 0 papers`,
+        isNew: true
+      });
+      showToast("✓ Dades reutilitzades electrònicament sense demanar fotocòpies.");
+      renderBlockchain();
+    }
+
+    function activateTransport() {
+      if (!state.obsValidated) {
+        showToast("⚠ Cal verificar primer (via ZKP) que s'ha completat la revisió obstètrica!");
+        return;
+      }
+      state.transportActive = true;
+      state.blockchainLogs.unshift({
+        ts: "Ara mateix",
+        msg: "Val de transport activat per Treball Social (amb prova ZKP)",
+        hash: `Bloc #14.895 · ${genHash()}`,
+        isNew: true
+      });
+      showToast("✓ Val de transport comarcal activat sense accedir a cap diagnòstic mèdic!");
+      renderAll();
+    }
+
+    function resolveAlert(actionType) {
+      if (actionType === "approve") {
+        state.alertResolved = true;
+        const list = state.actionsByCase["DEMO-024"];
+        if (!list.find(x => x.id === "extra")) {
+          list.push({
+            id: "extra",
+            name: "Control prioritari TA (decisió facultativa)",
+            resp: "Ginecologia / ABS l'Escala",
+            prev: "15/12/26",
+            status: "Prioritari",
+            real: "—",
+            evid: "Validat per Dra. Puig (Regla R-04)",
+            kind: "alert"
+          });
+        }
+        state.blockchainLogs.unshift({
+          ts: "Ara mateix",
+          msg: "Alerta local R-04 validada pel facultatiu (control TA avançat)",
+          hash: `Bloc #14.896 · ${genHash()}`,
+          isNew: true
+        });
+        showToast("✓ Cita prioritària afegida al pla compartit per decisió mèdica.");
+      } else {
+        state.alertDismissed = true;
+        showToast("Avís arxivat després de revisió professional.");
+      }
+      renderAll();
+    }
+
+    function toggleZkpPayload() {
+      state.zkpPayloadOpen = !state.zkpPayloadOpen;
+      renderSocial();
+    }
+
+    function switchMobileScreen(scr) {
+      ["pla", "inc", "msg"].forEach(s => {
+        document.getElementById("mob-screen-" + s).style.display = (s === scr) ? "flex" : "none";
+        document.getElementById("ptab-" + s).classList.toggle("active", s === scr);
+      });
+    }
+
+    function sendIncidentFromPhone() {
+      const typ = document.getElementById("inc-type").value;
+      const ta = document.getElementById("inc-ta").value.trim();
+      const note = document.getElementById("inc-note").value.trim();
+      state.mobileAlertSent = true;
+      state.alertDismissed = false;
+      state.alertResolved = false;
+      state.chatMessages.push({
+        from: "me",
+        sender: "Marta (Tu)",
+        text: `Registre enviat: ${typ}${ta ? " · TA: " + ta : ""}. ${note}`
+      });
+      state.blockchainLogs.unshift({
+        ts: "Ara mateix",
+        msg: "Avís preventiu R-04 disparat pel motor local (incidència app)",
+        hash: `Bloc #14.897 · ${genHash()}`,
+        isNew: true
+      });
+      document.getElementById("mob-inc-feedback").textContent = "✓ Enviat! L'equip FSE ha rebut l'avís preventiu.";
+      showToast("⚡ Incidència enviada! S'ha activat una alerta local a la pestanya 1. Ginecologia.");
+      renderAll();
+    }
+
+    function quickTriggerMobileAlert() {
+      switchMobileScreen("inc");
+      sendIncidentFromPhone();
+    }
+
+    function sendChatMessage() {
+      const inp = document.getElementById("chat-input");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.chatMessages.push({ from: "me", sender: "Marta (Tu)", text: txt });
+      inp.value = "";
+      renderMobile();
+      showToast("Missatge xifrat (TLS 1.3) enviat a la llevadora i treball social.");
+    }
+
+    function resetDemo() {
+      state = JSON.parse(JSON.stringify(INITIAL_STATE));
+      document.getElementById("mob-inc-feedback").textContent = "";
+      document.querySelectorAll(".case-chips .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+      renderAll();
+      showToast("Demo reiniciada a l'estat inicial.");
+    }
+
+    function renderGine() {
+      const cId = state.selectedCase;
+      const rows = state.actionsByCase[cId];
+      document.getElementById("case-title").textContent = `${cId} / Pla d'actuacions compartit`;
+      document.getElementById("case-meta").textContent =
+        cId === "DEMO-024"
+          ? "Fitxa evolutiva única · 5 camps obligatoris (Proposta Nº 7) · Setmana 24"
+          : `Fitxa evolutiva única · 5 camps obligatoris · Cas sintètic ${cId}`;
+
+      const btnObs = document.getElementById("btn-validate-obs");
+      if (cId !== "DEMO-024") {
+        btnObs.style.display = "none";
+      } else {
+        btnObs.style.display = "inline-flex";
+        btnObs.textContent = state.obsValidated ? "✓ Revisió obstètrica segellada" : "✓ Validar revisió obstètrica i segellar";
+        btnObs.className = state.obsValidated ? "btn btn-green" : "btn btn-primary";
+      }
+
+      const tbody = document.getElementById("plan-tbody");
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.resp}</td>
+          <td>${r.prev}</td>
+          <td>${statusBadge(r.status)}</td>
+          <td>${r.real}</td>
+          <td><span class="${r.evid.includes('#') ? 'mono' : 'muted-note'}">${r.evid}</span></td>
+        </tr>
+      `).join("");
+
+      const pending24 = state.actionsByCase["DEMO-024"].filter(x => x.status !== "Completada").length;
+      document.getElementById("kpi-pending").textContent = pending24;
+
+      const activeAlerts = (state.alertResolved || state.alertDismissed) ? 0 : (state.mobileAlertSent ? 2 : 1);
+      document.getElementById("kpi-alerts").textContent = activeAlerts;
+      const pillAlert = document.getElementById("pill-alert-count");
+      pillAlert.textContent = activeAlerts === 0 ? "0 avisos" : `${activeAlerts} ${activeAlerts === 1 ? "avís" : "avisos"}`;
+      pillAlert.className = activeAlerts === 0 ? "tab-pill ok" : "tab-pill";
+
+      const ap = document.getElementById("alert-panel");
+      if (state.alertResolved) {
+        ap.className = "alert-box clear";
+        ap.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="color:var(--green);">✓ Alerta R-04 revisada pel facultatiu</strong>
+            <span class="badge badge-green">Validat humà</span>
+          </div>
+          <p style="font-size:13px; margin-top:8px; color:var(--dark);">
+            S'ha afegit un control prioritari de tensió arterial al pla compartit i s'ha notificat a l'ABS de l'Escala.
+          </p>
+        `;
+      } else if (state.alertDismissed) {
+        ap.className = "alert-box clear";
+        ap.innerHTML = `
+          <strong style="color:var(--teal);">✓ Sense avisos pendents</strong>
+          <p style="font-size:13px; margin-top:6px;">L'alerta ha estat revisada i arxivada pel personal facultatiu.</p>
+        `;
+      } else {
+        const extraLine = state.mobileAlertSent
+          ? `<li><strong>Registre mòbil recent:</strong> TA 142/92 mmHg + dificultat de desplaçament enviada per la gestant.</li>`
+          : `<li><strong>Control pendent:</strong> revisió d'ABS l'Escala propera + factor de risc social registrat.</li>`;
+        ap.className = "alert-box";
+        ap.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <strong style="color:var(--amber); font-size:15px;">⚠ Motor Local d'Alertes · Regla Explicable</strong>
+            <span class="badge badge-amber">Regla R-04</span>
+          </div>
+          <ul class="rule-list">
+            ${extraLine}
+            <li><strong>Execució local:</strong> cap dada clínica surt a serveis d'IA externs.</li>
+          </ul>
+          <p style="font-size:12px; color:var(--body); font-style:italic; margin-bottom:12px;">
+            Compliment Regla 11 MDR: avís de suport no autònom. El professional mèdic sempre revisa i decideix.
+          </p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-primary btn-sm" onclick="resolveAlert('approve')">✓ Validar avís i avançar cita</button>
+            <button class="btn btn-outline btn-sm" onclick="resolveAlert('dismiss')">Arxivar avís</button>
+          </div>
+        `;
+      }
+      renderBlockchain();
+    }
+
+    function renderBlockchain() {
+      const box = document.getElementById("blockchain-log");
+      box.innerHTML = state.blockchainLogs.slice(0, 4).map(l => `
+        <div class="log-item ${l.isNew ? 'new-block' : ''}">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong>${l.msg}</strong>
+            <span class="muted-note">${l.ts}</span>
+          </div>
+          <div class="mono" style="margin-top:4px;">${l.hash}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderSocial() {
+      const eb = document.getElementById("social-entrevista-badge");
+      const btnE = document.getElementById("btn-social-entrevista");
+      if (state.socialInterviewDone) {
+        eb.className = "badge badge-green";
+        eb.textContent = "Completada · 13/12/26";
+        btnE.textContent = "✓ Entrevista completada";
+        btnE.className = "btn btn-green btn-sm";
+      } else {
+        eb.className = "badge badge-slate";
+        eb.textContent = "Pendent";
+        btnE.textContent = "✓ Marcar entrevista completada i segellar";
+        btnE.className = "btn btn-primary btn-sm";
+      }
+
+      const tb = document.getElementById("transport-badge");
+      const btnT = document.getElementById("btn-transport");
+      if (state.transportActive) {
+        tb.className = "badge badge-green";
+        tb.textContent = "Val actiu";
+        btnT.textContent = "✓ Ajut de transport activat";
+      } else if (state.obsValidated) {
+        tb.className = "badge badge-mint";
+        tb.textContent = "Llest per activar";
+        btnT.textContent = "Activar ajut de transport";
+      } else {
+        tb.className = "badge badge-amber";
+        tb.textContent = "Esperant revisió mèdica";
+        btnT.textContent = "Activar ajut de transport";
+      }
+
+      const zkpPill = document.getElementById("pill-zkp-state");
+      zkpPill.textContent = state.obsValidated ? "✓ Verificat ZKP" : "Pendent";
+      zkpPill.className = state.obsValidated ? "tab-pill ok" : "tab-pill";
+
+      const zcard = document.getElementById("zkp-card");
+      if (state.obsValidated) {
+        zcard.className = "zkp-box verified";
+        zcard.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="color:var(--green); font-size:15px;">✓ PROVA ZKP VERIFICADA · Compliment confirmat</strong>
+            <span class="badge badge-green">0 bytes clínics revelats</span>
+          </div>
+          <ul style="font-size:13px; margin:10px 0 12px 18px; color:var(--dark);">
+            <li>Revisió d'Alt Risc Obstètric realitzada i validada el 13/12/26.</li>
+            <li>Prioritat assistencial activa per tramitar val de transport.</li>
+            <li>Integritat certificada a Blockchain sense exposar cap diagnòstic.</li>
+          </ul>
+          <button class="btn btn-outline btn-sm" onclick="toggleZkpPayload()">
+            ${state.zkpPayloadOpen ? "Amagar prova criptogràfica" : "Inspeccionar prova ZKP"}
+          </button>
+          <pre class="zkp-payload ${state.zkpPayloadOpen ? 'open' : ''}">{
+  "caseId": "DEMO-024",
+  "claim": "obstetric_check_completed == true",
+  "verifiedByRole": "Ginecologia_ARO_FSE",
+  "disclosedClinicalBytes": 0,
+  "zkProofStatus": "VALID",
+  "ledgerAnchor": "Bloc #14.892 (0 dades personals)"
+}</pre>
+        `;
+      } else {
+        zcard.className = "zkp-box pending";
+        zcard.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="color:var(--amber); font-size:15px;">⏳ PROVA ZKP PENDENT DE VALIDACIÓ MÈDICA</strong>
+            <span class="badge badge-amber">Esperant Ginecologia</span>
+          </div>
+          <p style="font-size:13px; margin-top:8px; color:var(--title);">
+            Treball Social no pot veure l'informe clínic. Quan la Dra. Puig validi la revisió a la pestanya <strong>1. Ginecologia</strong>, aquesta targeta es posarà en verd automàticament.
+          </p>
+        `;
+      }
+    }
+
+    function renderMobile() {
+      const mStat = document.getElementById("mob-plan-status");
+      const rows = state.actionsByCase["DEMO-024"];
+      mStat.innerHTML = rows.map(r => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-bottom:1px solid #EEF2F3;">
+          <span style="font-size:12px;">${r.name}</span>
+          ${statusBadge(r.status)}
+        </div>
+      `).join("") + (state.transportActive
+        ? `<div style="margin-top:8px; font-size:12px; color:var(--green); font-weight:700;">✓ Val de transport directe activat per Treball Social</div>`
+        : "");
+
+      const th = document.getElementById("chat-thread");
+      th.innerHTML = state.chatMessages.map(m => `
+        <div class="chat-bubble ${m.from === 'me' ? 'chat-out' : 'chat-in'}">
+          <div style="font-size:10.5px; font-weight:700; color:${m.from === 'me' ? 'var(--teal)' : 'var(--dark)'}; margin-bottom:2px;">${m.sender}</div>
+          <div>${m.text}</div>
+        </div>
+      `).join("");
+      th.scrollTop = th.scrollHeight;
+    }
+
+    /* ROI SIMULATOR LOGIC */
+    function setVatMode(withVat) {
+      state.vatIncluded = withVat;
+      document.getElementById("vat-on").classList.toggle("active", withVat);
+      document.getElementById("vat-off").classList.toggle("active", !withVat);
+      updateRoi();
+    }
+
+    function applyRoiPreset(mode) {
+      if (mode === "base") {
+        document.getElementById("rng-cases").value = 200;
+        document.getElementById("rng-dup").value = 48000;
+        document.getElementById("rng-paper").value = 2000;
+        document.getElementById("rng-maint").value = 12000;
+      } else {
+        document.getElementById("rng-cases").value = 150;
+        document.getElementById("rng-dup").value = 42000;
+        document.getElementById("rng-paper").value = 2000;
+        document.getElementById("rng-maint").value = 12000;
+      }
+      updateRoi();
+    }
+
+    function fmtEur(n) {
+      return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
+    }
+
+    function updateRoi() {
+      const cases = +document.getElementById("rng-cases").value;
+      const dup   = +document.getElementById("rng-dup").value;
+      const paper = +document.getElementById("rng-paper").value;
+      const maint = +document.getElementById("rng-maint").value;
+
+      const coordSav = cases * 3 * 40; // 3 h/cas × 40 €/h
+      const gross = coordSav + dup + paper;
+      const net = gross - maint;
+
+      const capex = state.vatIncluded ? 150313.36 : 124225.92;
+      const payback = net > 0 ? capex / net : Infinity;
+      const totalCost3y = capex + 3 * maint;
+      const roi3y = ((3 * gross - totalCost3y) / totalCost3y) * 100;
+      const cum3 = -capex + 3 * net;
+
+      document.getElementById("lbl-cases").textContent = `${cases} casos (${fmtEur(coordSav)}/any)`;
+      document.getElementById("lbl-dup").textContent = `${fmtEur(dup)}/any`;
+      document.getElementById("lbl-paper").textContent = `${fmtEur(paper)}/any`;
+      document.getElementById("lbl-maint").textContent = `${fmtEur(maint)}/any`;
+
+      document.getElementById("out-net").textContent = fmtEur(net);
+      document.getElementById("out-gross").textContent = `Brut: ${fmtEur(gross)}/any`;
+      document.getElementById("out-payback").textContent = isFinite(payback) ? `${payback.toFixed(2).replace(".", ",")} anys` : "No retorna";
+      document.getElementById("out-roi").textContent = `${roi3y.toFixed(2).replace(".", ",")} %`;
+      document.getElementById("out-cum3").textContent = `Flux Any 3: ${cum3 >= 0 ? "+" : ""}${fmtEur(cum3)}`;
+
+      const verd = document.getElementById("out-verdict");
+      if (payback <= 3.0) {
+        verd.className = "badge badge-green";
+        verd.textContent = "Retorn positiu dins dels 3 anys";
+      } else if (payback <= 5.0) {
+        verd.className = "badge badge-amber";
+        verd.textContent = "Retorn a mitjà termini (> 3 anys)";
+      } else {
+        verd.className = "badge badge-red";
+        verd.textContent = "Flux insuficient en aquest escenari";
+      }
+
+      drawRoiSvg(capex, net);
+    }
+
+    function drawRoiSvg(capex, net) {
+      const svg = document.getElementById("roi-svg");
+      const pts = [0, 1, 2, 3].map(y => ({ y, v: -capex + y * net }));
+      const minV = Math.min(-160000, ...pts.map(p => p.v - 15000));
+      const maxV = Math.max(85000, ...pts.map(p => p.v + 20000));
+
+      const padL = 56, padR = 26, padT = 22, padB = 34;
+      const W = 560, H = 250;
+      const mapX = yr => padL + (yr / 3) * (W - padL - padR);
+      const mapY = val => padT + ((maxV - val) / (maxV - minV)) * (H - padT - padB);
+      const y0 = mapY(0);
+
+      let grid = "";
+      [-150000, -100000, -50000, 0, 50000].forEach(gv => {
+        if (gv < minV || gv > maxV) return;
+        const gy = mapY(gv);
+        grid += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="${gv === 0 ? '#64748B' : '#E2E8F0'}" stroke-width="${gv === 0 ? 1.5 : 1}" ${gv !== 0 ? 'stroke-dasharray="3,3"' : ''} />`;
+        grid += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" font-size="10.5" fill="#738589">${gv === 0 ? '0 €' : Math.round(gv / 1000) + 'k'}</text>`;
+      });
+
+      const poly = pts.map(p => `${mapX(p.y)},${mapY(p.v)}`).join(" ");
+      let dots = "";
+      pts.forEach(p => {
+        const cx = mapX(p.y), cy = mapY(p.v);
+        const col = p.v >= 0 ? "#15803D" : "#187A72";
+        const kLbl = (p.v >= 0 ? "+" : "") + (p.v / 1000).toFixed(1).replace(".", ",") + " k€";
+        dots += `<circle cx="${cx}" cy="${cy}" r="5.5" fill="${col}" stroke="#fff" stroke-width="2" />`;
+        dots += `<text x="${cx}" y="${p.y === 0 ? cy + 16 : cy - 11}" text-anchor="middle" font-size="11" font-weight="700" fill="${col}">${kLbl}</text>`;
+        dots += `<text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="#4A5D61">${p.y === 0 ? 'Any 0' : 'Any ' + p.y}</text>`;
+      });
+
+      let pbMarker = "";
+      if (net > 0) {
+        const pbYr = capex / net;
+        if (pbYr > 0 && pbYr <= 3) {
+          const px = mapX(pbYr);
+          pbMarker = `<circle cx="${px}" cy="${y0}" r="6" fill="#16A34A" stroke="#fff" stroke-width="2" />
+                      <text x="${px}" y="${y0 - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Equilibri: ${pbYr.toFixed(2).replace(".", ",")} a.</text>`;
+        }
+      }
+
+      svg.innerHTML = `${grid}<polyline fill="none" stroke="#187A72" stroke-width="3.2" points="${poly}" />${dots}${pbMarker}`;
+    }
+
+    function renderAll() {
+      renderGine();
+      renderSocial();
+      renderMobile();
+      updateRoi();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
