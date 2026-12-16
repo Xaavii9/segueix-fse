@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEGUEIX · Demo Interactiva — Fundació Salut Empordà (Grup 415)</title>
+  <title>SEGUEIX · Demo Interactiva — Fundació Salut Empordà</title>
   <style>
     :root {
       --bg: #F6F8F8;
@@ -575,11 +575,11 @@
         <div class="brand-logo">S</div>
         <div>
           <div class="brand-title">SEGUEIX · Fundació Salut Empordà</div>
-          <div class="brand-sub">Prototip de coordinació d'embarassos de risc · Grup 415 (UAB)</div>
+          <div class="brand-sub">Prototip de coordinació d'embarassos de risc</div>
         </div>
       </div>
       <div class="topbar-actions">
-        <span class="demo-badge">● ENTORN DEMO · Dades 100 % sintètiques (cap historial real)</span>
+        <span class="demo-badge">● ENTORN DEMO · Dades 100 % fictícies (cap historial real)</span>
         <button class="btn btn-ghost btn-sm" onclick="resetDemo()">↻ Reiniciar demo</button>
       </div>
     </div>
@@ -593,14 +593,14 @@
         <span class="tab-pill" id="pill-alert-count">1 avís</span>
       </button>
       <button class="tab-btn" id="tab-btn-social" onclick="switchTab('social')">
-        2. Treball Social (RBAC + ZKP)
+        2. Treball Social (Privadesa)
         <span class="tab-pill" id="pill-zkp-state">Pendent</span>
       </button>
       <button class="tab-btn" id="tab-btn-gestant" onclick="switchTab('gestant')">
         3. App Gestant (iOS / Android)
       </button>
       <button class="tab-btn" id="tab-btn-roi" onclick="switchTab('roi')">
-        4. Simulador ROI FSE (CFO)
+        4. Simulador d'Estalvi i Retorn
       </button>
     </div>
   </nav>
@@ -615,7 +615,7 @@
         <div class="card kpi-card">
           <span class="kpi-label">Casos actius FSE</span>
           <span class="kpi-val">24</span>
-          <span class="kpi-sub">Hospital de Figueres · ABS l'Escala · Social</span>
+          <span class="kpi-sub">Hospital de Figueres · CAP l'Escala · Social</span>
         </div>
         <div class="card kpi-card green">
           <span class="kpi-label">Actuacions pendents (DEMO-024)</span>
@@ -625,19 +625,19 @@
         <div class="card kpi-card amber">
           <span class="kpi-label">Avisos preventius locals</span>
           <span class="kpi-val" id="kpi-alerts">1</span>
-          <span class="kpi-sub">Regles explicables · Regla 11 MDR (no autònom)</span>
+          <span class="kpi-sub">Regles explicables · Suport no autònom (decisió humana)</span>
         </div>
       </div>
 
       <div class="case-bar">
         <div class="case-chips">
           <button class="chip active" onclick="selectCase('DEMO-024', this)">DEMO-024 · Marta (Setm. 24 · Risc combinat)</button>
-          <button class="chip" onclick="selectCase('DEMO-031', this)">DEMO-031 · Laia (Setm. 31 · ABS l'Escala)</button>
+          <button class="chip" onclick="selectCase('DEMO-031', this)">DEMO-031 · Laia (Setm. 31 · CAP l'Escala)</button>
           <button class="chip" onclick="selectCase('DEMO-042', this)">DEMO-042 · Nora (Setm. 19 · Cribratge social)</button>
         </div>
         <div>
           <span class="badge badge-mint">Principi Once-Only actiu</span>
-          <span class="badge badge-slate">Rol: Dra. Elena Puig (ARO)</span>
+          <span class="badge badge-slate">Rol: Dra. Elena Puig (Alt Risc)</span>
         </div>
       </div>
 
@@ -647,7 +647,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <div>
               <h2 id="case-title">DEMO-024 / Pla d'actuacions compartit</h2>
-              <p class="muted-note" id="case-meta">Fitxa evolutiva única · 5 camps obligatoris (Proposta Nº 7) · Dades sintètiques</p>
+              <p class="muted-note" id="case-meta">Fitxa evolutiva única · 5 camps obligatoris · Dades fictícies</p>
             </div>
             <button class="btn btn-primary" id="btn-validate-obs" onclick="validateObstetric()">
               ✓ Validar revisió obstètrica i segellar
@@ -671,8 +671,8 @@
           </div>
 
           <div style="margin-top:14px; padding:10px 14px; background:var(--mint-soft); border-radius:10px; font-size:12.5px; color:var(--dark); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <span><strong>Integració futura:</strong> APIs dissenyades sota estàndard <strong>HL7 FHIR R4</strong> (ECAP / HC3).</span>
-            <span class="badge badge-green">Xifratge AES-256 + TLS 1.3</span>
+            <span><strong>Integració futura:</strong> preparada per connectar-se amb els sistemes de l'hospital i dels CAP.</span>
+            <span class="badge badge-green">Dades xifrades de punta a punta</span>
           </div>
         </div>
 
@@ -687,7 +687,7 @@
               <h3>Registre Blockchain Autoritzada</h3>
               <span class="badge badge-green">0 dades personals</span>
             </div>
-            <p class="muted-note" style="margin-top:3px;">Només empremtes SHA-256 i segells de temps (compatible Art. 17 RGPD).</p>
+            <p class="muted-note" style="margin-top:3px;">Només codis digitals i data/hora (cap dada mèdica ni personal, compatible amb l'RGPD).</p>
             <div id="blockchain-log"></div>
           </div>
         </div>
@@ -695,15 +695,15 @@
     </section>
 
     <!-- =======================================================================
-         TAB 2: TREBALL SOCIAL SANITARI (RBAC + ZKP)
+         TAB 2: TREBALL SOCIAL SANITARI (PRIVADESA)
          ======================================================================= -->
     <section class="view-panel" id="view-social">
       <div class="case-bar" style="margin-top:0;">
         <div>
           <h2 style="font-size:17px;">Sessió: Anna Serra · Unitat de Treball Social Sanitari</h2>
-          <p class="muted-note">Cas DEMO-024 — Coordinació psicosocial sense vulnerar el secret mèdic (Llei 21/2000 de Catalunya i Art. 9 RGPD)</p>
+          <p class="muted-note">Cas DEMO-024 — Coordinació psicosocial sense vulnerar el secret mèdic (Llei 21/2000 i RGPD)</p>
         </div>
-        <span class="badge badge-blue">Control d'accés RBAC actiu</span>
+        <span class="badge badge-blue">Control d'accés per rols actiu</span>
       </div>
 
       <div class="grid-2-eq">
@@ -746,7 +746,7 @@
               <span class="badge" id="transport-badge">Esperant revisió mèdica</span>
             </div>
             <p class="muted-note" style="margin:6px 0 10px;">
-              Requereix confirmar prèviament (via ZKP) que la visita d'Alt Risc Obstètric s'ha validat.
+              Requereix confirmar prèviament (sense veure el diagnòstic) que la visita mèdica d'alt risc s'ha validat.
             </p>
             <button class="btn btn-green btn-sm" id="btn-transport" onclick="activateTransport()">
               Activar ajut de transport
@@ -754,10 +754,10 @@
           </div>
         </div>
 
-        <!-- RIGHT: RBAC Hidden Clinical Details + ZKP Proof -->
+        <!-- RIGHT: Hidden Clinical Details + Privacy Proof -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <h3>2. Mòdul Clínic · Privadesa RBAC + ZKP</h3>
+            <h3>2. Mòdul Clínic · Privadesa i Verificació</h3>
             <span class="badge badge-red">Restringit a Facultatius</span>
           </div>
 
@@ -791,7 +791,7 @@
           <div class="phone-screen">
             <div class="phone-header">
               <div class="phone-notch"></div>
-              <div style="font-size:11px; opacity:0.85; font-weight:600;">SEGUEIX · APP GESTANT (WCAG 2.1 AA)</div>
+              <div style="font-size:11px; opacity:0.85; font-weight:600;">SEGUEIX · APP GESTANT</div>
               <div style="font-size:20px; font-weight:800; margin-top:2px;">Hola, Marta</div>
               <div style="font-size:12px; background:rgba(255,255,255,0.2); display:inline-block; padding:2px 9px; border-radius:99px; margin-top:6px;">
                 Setmana 24 · Cas DEMO-024
@@ -803,7 +803,7 @@
               <div class="phone-card" style="background:var(--mint-soft); border-color:#A5DBD4;">
                 <div style="font-size:11px; font-weight:700; color:var(--teal);">PROPERA CITA COORDINADA</div>
                 <div style="font-size:16px; font-weight:800; margin:3px 0;">Control amb Llevadora</div>
-                <div style="font-size:12.5px; color:var(--body);">17/12/2026 · 10:30 h · ABS l'Escala</div>
+                <div style="font-size:12.5px; color:var(--body);">17/12/2026 · 10:30 h · CAP l'Escala</div>
               </div>
 
               <div class="phone-card">
@@ -867,7 +867,7 @@
           <div class="card">
             <h2>Com es connecta l'App amb els professionals?</h2>
             <p style="font-size:13.5px; color:var(--body); margin-top:8px;">
-              A diferència d'una app aïllada, cada registre de la gestant viatja xifrat (<strong>TLS 1.3</strong>) cap al servidor local de la FSE i alimenta en temps real el panell assistencial.
+              A diferència d'una app aïllada, cada registre de la gestant viatja xifrat cap al servidor de la FSE i actualitza en temps real el panell dels professionals.
             </p>
             <div style="margin-top:14px; padding:14px; background:var(--amber-bg); border-radius:11px; border:1px solid var(--amber-bdr);">
               <strong style="color:var(--amber); font-size:13.5px;">Prova en directe per a la presentació (1 clic):</strong>
@@ -881,7 +881,7 @@
           </div>
 
           <div class="card card-dark">
-            <h3 style="color:var(--mint-bright);">Garantia ètica i normativa (Regla 11 MDR)</h3>
+            <h3 style="color:var(--mint-bright);">Garantia ètica i supervisió mèdica</h3>
             <p style="font-size:13px; color:#D2E8EA; margin-top:8px;">
               L'aplicació mai no mostra un diagnòstic automàtic ni genera falsa seguretat mèdica a la gestant: informa que el missatge ha estat rebut i activa una alerta de suport perquè el facultatiu humà revisi i decideixi.
             </p>
@@ -974,7 +974,7 @@
             </div>
             <svg id="roi-svg" viewBox="0 0 560 250" style="width:100%; height:auto; display:block;"></svg>
             <p class="muted-note" style="margin-top:6px;">
-              Nota fiscal: l'assistència sanitària està exempta d'IVA (art. 20.U.2n Llei 37/1992), per la qual cosa l'IVA del 21 % és un cost real per a la FSE.
+              Nota fiscal: com que l'activitat sanitària no es pot deduir l'IVA, el 21 % d'IVA suposa un cost real per a la FSE.
             </p>
           </div>
         </div>
@@ -999,26 +999,26 @@
       vatIncluded: true,
       actionsByCase: {
         "DEMO-024": [
-          { id: "obs", name: "Revisió obstètrica ARO i Doppler", resp: "Ginecologia (Figueres)", prev: "10/12/26", status: "Programada", real: "—", evid: "Pendent de validació", kind: "obs" },
-          { id: "llev", name: "Control glucèmic i seguiment proximitat", resp: "Llevadora (ABS l'Escala)", prev: "17/12/26", status: "En curs", real: "—", evid: "Cita confirmada a l'App", kind: "llev" },
+          { id: "obs", name: "Revisió obstètrica d'alt risc i ecografia", resp: "Ginecologia (Figueres)", prev: "10/12/26", status: "Programada", real: "—", evid: "Pendent de validació", kind: "obs" },
+          { id: "llev", name: "Control glucèmic i seguiment proximitat", resp: "Llevadora (CAP l'Escala)", prev: "17/12/26", status: "En curs", real: "—", evid: "Cita confirmada a l'App", kind: "llev" },
           { id: "soc", name: "Entrevista social i suport transport", resp: "Treball Social Sanitari", prev: "19/12/26", status: "Pendent", real: "—", evid: "Pendent", kind: "soc" }
         ],
         "DEMO-031": [
-          { id: "obs31", name: "Ecografia 3r trimestre", resp: "Ginecologia (Figueres)", prev: "12/12/26", status: "Completada", real: "12/12/26", evid: "Hash #3a19...f04", kind: "done" },
-          { id: "llev31", name: "Control pressió arterial", resp: "Llevadora (ABS l'Escala)", prev: "18/12/26", status: "Completada", real: "18/12/26", evid: "Hash #7d02...b11", kind: "done" },
+          { id: "obs31", name: "Ecografia 3r trimestre", resp: "Ginecologia (Figueres)", prev: "12/12/26", status: "Completada", real: "12/12/26", evid: "Codi #3a19...f04", kind: "done" },
+          { id: "llev31", name: "Control pressió arterial", resp: "Llevadora (CAP l'Escala)", prev: "18/12/26", status: "Completada", real: "18/12/26", evid: "Codi #7d02...b11", kind: "done" },
           { id: "soc31", name: "Seguiment conciliació familiar", resp: "Treball Social Sanitari", prev: "21/12/26", status: "Programada", real: "—", evid: "Once-Only padró OK", kind: "done" }
         ],
         "DEMO-042": [
-          { id: "obs42", name: "Analítica 2n trimestre", resp: "Ginecologia (Figueres)", prev: "14/12/26", status: "Completada", real: "14/12/26", evid: "Hash #9c88...e22", kind: "done" },
+          { id: "obs42", name: "Analítica 2n trimestre", resp: "Ginecologia (Figueres)", prev: "14/12/26", status: "Completada", real: "14/12/26", evid: "Codi #9c88...e22", kind: "done" },
           { id: "soc42", name: "Valoració vulnerabilitat habitatge", resp: "Treball Social Sanitari", prev: "16/12/26", status: "En curs", real: "—", evid: "Assignada a Anna Serra", kind: "done" }
         ]
       },
       blockchainLogs: [
-        { ts: "10/12 09:15", msg: "Alta cas sintètic DEMO-024 (Ginecologia ARO)", hash: "Bloc #14.880 · #a91f...3c08", isNew: false },
+        { ts: "10/12 09:15", msg: "Alta cas de prova DEMO-024 (Ginecologia d'Alt Risc)", hash: "Bloc #14.880 · #a91f...3c08", isNew: false },
         { ts: "10/12 11:40", msg: "Intercanvi simulat Once-Only (Padró verificat)", hash: "Bloc #14.884 · #4e22...91b4", isNew: false }
       ],
       chatMessages: [
-        { from: "equip", sender: "Laura Pons · Llevadora (ABS l'Escala)", text: "Bon dia Marta! Recorda que tens visita de control el dia 17 a les 10:30 h. No cal portar informes en paper." },
+        { from: "equip", sender: "Laura Pons · Llevadora (CAP l'Escala)", text: "Bon dia Marta! Recorda que tens visita de control el dia 17 a les 10:30 h. No cal portar informes en paper." },
         { from: "equip", sender: "Anna Serra · Treball Social FSE", text: "Hola Marta, així que confirmem la revisió mèdica t'activarem el val de transport directe." }
       ]
     };
@@ -1078,11 +1078,11 @@
       row.evid = `Verificada · ${hash}`;
       state.blockchainLogs.unshift({
         ts: "Ara mateix",
-        msg: "Revisió obstètrica DEMO-024 validada + Prova ZKP emesa",
+        msg: "Revisió obstètrica DEMO-024 validada + Verificació privada emesa",
         hash: `Bloc #14.892 · ${hash} (0 dades personals)`,
         isNew: true
       });
-      showToast("✓ Revisió validada! Segellat a Blockchain i prova ZKP disponible per a Treball Social.");
+      showToast("✓ Revisió validada! Segellat a Blockchain i confirmació privada disponible per a Treball Social.");
       renderAll();
     }
 
@@ -1123,13 +1123,13 @@
 
     function activateTransport() {
       if (!state.obsValidated) {
-        showToast("⚠ Cal verificar primer (via ZKP) que s'ha completat la revisió obstètrica!");
+        showToast("⚠ Cal confirmar primer (sense veure el diagnòstic) que s'ha completat la revisió obstètrica!");
         return;
       }
       state.transportActive = true;
       state.blockchainLogs.unshift({
         ts: "Ara mateix",
-        msg: "Val de transport activat per Treball Social (amb prova ZKP)",
+        msg: "Val de transport activat per Treball Social (verificat sense dades mèdiques)",
         hash: `Bloc #14.895 · ${genHash()}`,
         isNew: true
       });
@@ -1144,18 +1144,18 @@
         if (!list.find(x => x.id === "extra")) {
           list.push({
             id: "extra",
-            name: "Control prioritari TA (decisió facultativa)",
-            resp: "Ginecologia / ABS l'Escala",
+            name: "Control prioritari de tensió (decisió mèdica)",
+            resp: "Ginecologia / CAP l'Escala",
             prev: "15/12/26",
             status: "Prioritari",
             real: "—",
-            evid: "Validat per Dra. Puig (Regla R-04)",
+            evid: "Validat per la Dra. Puig",
             kind: "alert"
           });
         }
         state.blockchainLogs.unshift({
           ts: "Ara mateix",
-          msg: "Alerta local R-04 validada pel facultatiu (control TA avançat)",
+          msg: "Alerta local validada per la metgessa (control de tensió avançat)",
           hash: `Bloc #14.896 · ${genHash()}`,
           isNew: true
         });
@@ -1189,11 +1189,11 @@
       state.chatMessages.push({
         from: "me",
         sender: "Marta (Tu)",
-        text: `Registre enviat: ${typ}${ta ? " · TA: " + ta : ""}. ${note}`
+        text: `Registre enviat: ${typ}${ta ? " · Tensió: " + ta : ""}. ${note}`
       });
       state.blockchainLogs.unshift({
         ts: "Ara mateix",
-        msg: "Avís preventiu R-04 disparat pel motor local (incidència app)",
+        msg: "Avís preventiu disparat pel motor local (incidència app)",
         hash: `Bloc #14.897 · ${genHash()}`,
         isNew: true
       });
@@ -1214,7 +1214,7 @@
       state.chatMessages.push({ from: "me", sender: "Marta (Tu)", text: txt });
       inp.value = "";
       renderMobile();
-      showToast("Missatge xifrat (TLS 1.3) enviat a la llevadora i treball social.");
+      showToast("Missatge xifrat enviat a la llevadora i a treball social.");
     }
 
     function resetDemo() {
@@ -1231,8 +1231,8 @@
       document.getElementById("case-title").textContent = `${cId} / Pla d'actuacions compartit`;
       document.getElementById("case-meta").textContent =
         cId === "DEMO-024"
-          ? "Fitxa evolutiva única · 5 camps obligatoris (Proposta Nº 7) · Setmana 24"
-          : `Fitxa evolutiva única · 5 camps obligatoris · Cas sintètic ${cId}`;
+          ? "Fitxa evolutiva única · 5 camps obligatoris · Setmana 24"
+          : `Fitxa evolutiva única · 5 camps obligatoris · Cas de prova ${cId}`;
 
       const btnObs = document.getElementById("btn-validate-obs");
       if (cId !== "DEMO-024") {
@@ -1269,11 +1269,11 @@
         ap.className = "alert-box clear";
         ap.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="color:var(--green);">✓ Alerta R-04 revisada pel facultatiu</strong>
+            <strong style="color:var(--green);">✓ Alerta revisada per la metgessa</strong>
             <span class="badge badge-green">Validat humà</span>
           </div>
           <p style="font-size:13px; margin-top:8px; color:var(--dark);">
-            S'ha afegit un control prioritari de tensió arterial al pla compartit i s'ha notificat a l'ABS de l'Escala.
+            S'ha afegit un control prioritari de tensió arterial al pla compartit i s'ha notificat al CAP de l'Escala.
           </p>
         `;
       } else if (state.alertDismissed) {
@@ -1284,20 +1284,20 @@
         `;
       } else {
         const extraLine = state.mobileAlertSent
-          ? `<li><strong>Registre mòbil recent:</strong> TA 142/92 mmHg + dificultat de desplaçament enviada per la gestant.</li>`
-          : `<li><strong>Control pendent:</strong> revisió d'ABS l'Escala propera + factor de risc social registrat.</li>`;
+          ? `<li><strong>Registre mòbil recent:</strong> Tensió 142/92 mmHg + dificultat de desplaçament enviada per la gestant.</li>`
+          : `<li><strong>Control pendent:</strong> revisió del CAP l'Escala propera + factor de risc social registrat.</li>`;
         ap.className = "alert-box";
         ap.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <strong style="color:var(--amber); font-size:15px;">⚠ Motor Local d'Alertes · Regla Explicable</strong>
-            <span class="badge badge-amber">Regla R-04</span>
+            <span class="badge badge-amber">Avís preventiu</span>
           </div>
           <ul class="rule-list">
             ${extraLine}
-            <li><strong>Execució local:</strong> cap dada clínica surt a serveis d'IA externs.</li>
+            <li><strong>Execució local:</strong> cap dada clínica surt a serveis externs.</li>
           </ul>
           <p style="font-size:12px; color:var(--body); font-style:italic; margin-bottom:12px;">
-            Compliment Regla 11 MDR: avís de suport no autònom. El professional mèdic sempre revisa i decideix.
+            Avís de suport no autònom: el professional mèdic sempre revisa i decideix.
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-primary btn-sm" onclick="resolveAlert('approve')">✓ Validar avís i avançar cita</button>
@@ -1353,7 +1353,7 @@
       }
 
       const zkpPill = document.getElementById("pill-zkp-state");
-      zkpPill.textContent = state.obsValidated ? "✓ Verificat ZKP" : "Pendent";
+      zkpPill.textContent = state.obsValidated ? "✓ Verificat" : "Pendent";
       zkpPill.className = state.obsValidated ? "tab-pill ok" : "tab-pill";
 
       const zcard = document.getElementById("zkp-card");
@@ -1361,8 +1361,8 @@
         zcard.className = "zkp-box verified";
         zcard.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <strong style="color:var(--green); font-size:15px;">✓ PROVA ZKP VERIFICADA · Compliment confirmat</strong>
-            <span class="badge badge-green">0 bytes clínics revelats</span>
+            <strong style="color:var(--green); font-size:15px;">✓ VERIFICACIÓ PRIVADA CONFIRMADA</strong>
+            <span class="badge badge-green">0 dades mèdiques revelades</span>
           </div>
           <ul style="font-size:13px; margin:10px 0 12px 18px; color:var(--dark);">
             <li>Revisió d'Alt Risc Obstètric realitzada i validada el 13/12/26.</li>
@@ -1370,14 +1370,14 @@
             <li>Integritat certificada a Blockchain sense exposar cap diagnòstic.</li>
           </ul>
           <button class="btn btn-outline btn-sm" onclick="toggleZkpPayload()">
-            ${state.zkpPayloadOpen ? "Amagar prova criptogràfica" : "Inspeccionar prova ZKP"}
+            ${state.zkpPayloadOpen ? "Amagar detall tècnic" : "Veure detall tècnic de verificació"}
           </button>
           <pre class="zkp-payload ${state.zkpPayloadOpen ? 'open' : ''}">{
   "caseId": "DEMO-024",
   "claim": "obstetric_check_completed == true",
-  "verifiedByRole": "Ginecologia_ARO_FSE",
+  "verifiedByRole": "Ginecologia_AltRisc_FSE",
   "disclosedClinicalBytes": 0,
-  "zkProofStatus": "VALID",
+  "verificationStatus": "VALID",
   "ledgerAnchor": "Bloc #14.892 (0 dades personals)"
 }</pre>
         `;
@@ -1385,7 +1385,7 @@
         zcard.className = "zkp-box pending";
         zcard.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <strong style="color:var(--amber); font-size:15px;">⏳ PROVA ZKP PENDENT DE VALIDACIÓ MÈDICA</strong>
+            <strong style="color:var(--amber); font-size:15px;">⏳ CONFIRMACIÓ PRIVADA PENDENT DE VALIDACIÓ MÈDICA</strong>
             <span class="badge badge-amber">Esperant Ginecologia</span>
           </div>
           <p style="font-size:13px; margin-top:8px; color:var(--title);">
@@ -1444,6 +1444,11 @@
       return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €";
     }
 
+    function fmtAnys(n) {
+      const s = n.toFixed(2);
+      return s.endsWith(".00") ? Math.round(n).toString() : s.replace(".", ",");
+    }
+
     function updateRoi() {
       const cases = +document.getElementById("rng-cases").value;
       const dup   = +document.getElementById("rng-dup").value;
@@ -1467,7 +1472,7 @@
 
       document.getElementById("out-net").textContent = fmtEur(net);
       document.getElementById("out-gross").textContent = `Brut: ${fmtEur(gross)}/any`;
-      document.getElementById("out-payback").textContent = isFinite(payback) ? `${payback.toFixed(2).replace(".", ",")} anys` : "No retorna";
+      document.getElementById("out-payback").textContent = isFinite(payback) ? `${fmtAnys(payback)} anys` : "No retorna";
       document.getElementById("out-roi").textContent = `${roi3y.toFixed(2).replace(".", ",")} %`;
       document.getElementById("out-cum3").textContent = `Flux Any 3: ${cum3 >= 0 ? "+" : ""}${fmtEur(cum3)}`;
 
@@ -1523,7 +1528,7 @@
         if (pbYr > 0 && pbYr <= 3) {
           const px = mapX(pbYr);
           pbMarker = `<circle cx="${px}" cy="${y0}" r="6" fill="#16A34A" stroke="#fff" stroke-width="2" />
-                      <text x="${px}" y="${y0 - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Equilibri: ${pbYr.toFixed(2).replace(".", ",")} a.</text>`;
+                      <text x="${px}" y="${y0 - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Equilibri: ${fmtAnys(pbYr)} a.</text>`;
         }
       }
 
